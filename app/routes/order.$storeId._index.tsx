@@ -14,24 +14,6 @@ export default function OrderPage() {
   const [selected, setSelected] = useState<string>("");
   const [submitting, setSubmitting] = useState(false);
 
-  // 店舗IDをパス引数から取得してメニューを取得
-  useEffect(() => {
-    if (!storeId) return;
-    setLoading(true);
-    setErr(null);
-    (async () => {
-      try {
-        const items = await fetchMenu(storeId);
-        setMenu(items);
-      } catch (e) {
-        setErr(e instanceof Error ? e.message : String(e));
-      } finally {
-        setLoading(false);
-      }
-    })();
-  }, [storeId]);
-
-  // 送信ボタンクリックで注文の送信
   const handleOrder = async () => {
     if (!storeId || !selected) return;
     setSubmitting(true);
