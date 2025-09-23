@@ -5,7 +5,7 @@ import { useNavigate } from "react-router";
 export default function OrderStartButton() {
   const [isFirstOpen, setIsFirstOpen] = useState(false);
   const [isSecondOpen, setIsSecondOpen] = useState(false);
-  const storeId = import.meta.env.KAKIGORI_STORE_ID;
+  const storeId = import.meta.env.VITE_KAKIGORI_STORE_ID;
   const navigate = useNavigate();
 
   return (
