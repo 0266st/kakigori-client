@@ -5,6 +5,7 @@ import { useNavigate } from "react-router";
 export default function OrderStartButton() {
   const [isFirstOpen, setIsFirstOpen] = useState(false);
   const [isSecondOpen, setIsSecondOpen] = useState(false);
+  const storeId = import.meta.env.KAKIGORI_STORE_ID;
   const navigate = useNavigate();
 
   return (
@@ -45,7 +46,7 @@ export default function OrderStartButton() {
           <div className="flex justify-end gap-2 mt-4">
             <button
               className="px-4 py-2 rounded bg-gray-200 text-white"
-              onClick={() => navigate("/order/TESTLOCAL/amount")}
+              onClick={() => navigate("/order/storeId/amount")}
             >
               はい
             </button>
