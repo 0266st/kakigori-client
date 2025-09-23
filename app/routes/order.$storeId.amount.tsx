@@ -27,38 +27,6 @@ export default function OrderPage() {
     if (isValidAmount(amount - 1)) setAmount(amount - 1);
   }
 
-  useEffect(() => {
-    if (!storeId) return;
-    setLoading(true);
-    setErr(null);
-    (async () => {
-      try {
-        const items = await fetchMenu(storeId);
-        setMenu(items);
-      } catch (e) {
-        setErr(e instanceof Error ? e.message : String(e));
-      } finally {
-        setLoading(false);
-      }
-    })();
-  }, [storeId]);
-
-  // 送信ボタンクリックで注文の送信
-  const handleOrder = async () => {
-    if (!storeId || !amount) return;
-    setSubmitting(true);
-    setErr(null);
-    try {
-      const data = await createOrder(storeId, amount.toString());
-      // 注文IDを受け取ったら完了画面に遷移
-      navigate(`/order/${storeId}/receipt/${data.id}`);
-    } catch (e) {
-      setErr(e instanceof Error ? e.message : String(e));
-    } finally {
-      setSubmitting(false);
-    }
-  };
-
   return (
     <main className="w-full p-4 min-h-[100dvh] flex flex-col justify-start"
       style={{ backgroundColor: "#FF0000" }}
@@ -72,12 +40,6 @@ export default function OrderPage() {
       >
         まず個数を選んでくだ<br />さい。
       </p>
-
-      {loading ? (
-        <Placeholder />
-      ) : err ? (
-        <ErrorCard title="通信に失敗しました" message={err} />
-      ) : (
         <div className="mt-6 space-y-4">
           <div className="flex flex-row items-center justify-center space-x-4">
             <button
@@ -127,11 +89,11 @@ export default function OrderPage() {
             style={{
               textShadow: "0 0 2px rgba(0,0,255,0.03)",
             }}
+            replace={true}
           >
             次に進む
           </Link>
         </div>
-      )}
     </main>
   );
 }
