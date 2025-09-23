@@ -122,7 +122,7 @@ export default function OrderPage() {
 
           <button
             type="button"
-            onClick={() => navigate("/", { replace: true })}
+            onClick={() => navigate(`/order/${storeId}`, { replace: true })}
             className="w-full rounded-2xl bg-blue-600 py-3 font-semibold disabled:opacity-50 disabled:cursor-not-allowed"
             style={{ color: "#00FF00" }}
           >

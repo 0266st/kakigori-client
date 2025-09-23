@@ -1,10 +1,12 @@
 import Modal from "./Modal";
 import React, { useState } from "react";
 import { useNavigate } from "react-router";
+import { useParams } from "react-router";
 
 export default function OrderStartButton() {
   const [isFirstOpen, setIsFirstOpen] = useState(false);
   const [isSecondOpen, setIsSecondOpen] = useState(false);
+  const { storeId } = useParams<{ storeId: string }>();
   const navigate = useNavigate();
 
   return (
