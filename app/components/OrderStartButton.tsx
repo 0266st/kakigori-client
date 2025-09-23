@@ -46,7 +46,7 @@ export default function OrderStartButton() {
           <div className="flex justify-end gap-2 mt-4">
             <button
               className="px-4 py-2 rounded bg-gray-200 text-white"
-              onClick={() => navigate("/order/storeId/amount")}
+              onClick={() => navigate(`/order/${storeId}/amount`)}
             >
               はい
             </button>
